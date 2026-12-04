@@ -1,4 +1,4 @@
-@import url("modules/base.css");
+@import url("modules/base.css?v=2");
 @import url("modules/appearance.css");
 @import url("modules/navigation.css");
 @import url("modules/forms.css");
@@ -10,4 +10,4 @@
 @import url("modules/responsive.css");
 @import url("modules/modal.css?v=2");
 @import url("modules/custom-background.css");
-@import url("modules/polish.css");
+@import url("modules/polish.css?v=2");

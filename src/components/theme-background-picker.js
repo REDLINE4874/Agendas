@@ -67,12 +67,12 @@ class ThemeBackgroundPicker extends HTMLElement {
           background: var(--custom-panel-background, var(--bg, hsl(0 0% 93%)));
           color: var(--text, #171717);
           box-shadow: var(--picker-popover-shadow);
-          font: 13px "Inter", "Segoe UI", sans-serif;
+          font: 13px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif);
         }
         .popover[hidden], .saved-section[hidden], .color-editor[hidden] { display: none; }
-        .popover-title { margin: 0 0 12px; color: var(--custom-accent-text, var(--text, #171717)); font: 700 14px "Inter", "Segoe UI", sans-serif; }
+        .popover-title { margin: 0 0 12px; color: var(--custom-accent-text, var(--text, #171717)); font: 700 14px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif); }
         .saved-section { margin-bottom: 14px; }
-        .saved-title { margin: 0 0 9px; color: var(--text-muted, #4b5563); font: 700 10px "Inter", "Segoe UI", sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+        .saved-title { margin: 0 0 9px; color: var(--text-muted, #4b5563); font: 700 10px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif); letter-spacing: .07em; text-transform: uppercase; }
         .saved-colors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
         .saved-item { position: relative; width: 32px; height: 32px; }
         .saved-option {
@@ -98,11 +98,11 @@ class ThemeBackgroundPicker extends HTMLElement {
           border-radius: 50%;
           background: #171717;
           color: #fff;
-          font: 700 12px/1 "Inter", "Segoe UI", sans-serif;
+          font: 700 12px/1 var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif);
           cursor: pointer;
         }
         .custom-row { display: flex; align-items: center; gap: 9px; padding-top: 12px; }
-        .custom-color { display: inline-flex; align-items: center; gap: 7px; color: var(--text, #171717); font: 600 11px "Inter", "Segoe UI", sans-serif; }
+        .custom-color { display: inline-flex; align-items: center; gap: 7px; color: var(--text, #171717); font: 600 11px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif); }
         .color-input {
           display: grid;
           width: 30px;
@@ -122,19 +122,19 @@ class ThemeBackgroundPicker extends HTMLElement {
           background: var(--custom-control-background, var(--input-bg, #fff));
           color: var(--custom-control-text, var(--text, #171717));
           box-shadow: var(--picker-control-shadow);
-          font: 600 11px "Inter", "Segoe UI", sans-serif;
+          font: 600 11px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif);
           text-align: center;
         }
         .hex-input { width: 82px; height: 30px; padding: 0 7px; font-weight: 700; }
-        .reset { margin-left: auto; padding: 5px 0; border: 0; background: transparent; color: var(--custom-accent-text, var(--text, #171717)); font: 600 11px "Inter", "Segoe UI", sans-serif; cursor: pointer; }
+        .reset { margin-left: auto; padding: 5px 0; border: 0; background: transparent; color: var(--custom-accent-text, var(--text, #171717)); font: 600 11px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif); cursor: pointer; }
         .color-editor { display: grid; gap: 11px; margin-top: 12px; padding: 11px; border: 0; border-radius: 9px; background: var(--custom-panel-alt-background, var(--bg-3, var(--bg))); }
         .color-result { display: flex; align-items: center; gap: 10px; }
         .result-preview { width: 42px; height: 42px; flex: none; border-radius: 9px; box-shadow: var(--picker-shadow); }
         .result-details { display: grid; gap: 3px; }
-        .result-label { color: var(--text-muted, #56636b); font: 600 10px "Inter", "Segoe UI", sans-serif; }
-        .result-hex { color: var(--text, #171717); font: 700 12px "Inter", "Segoe UI", sans-serif; }
+        .result-label { color: var(--text-muted, #56636b); font: 600 10px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif); }
+        .result-hex { color: var(--text, #171717); font: 700 12px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif); }
         .hsl-row { display: grid; gap: 8px; }
-        .hsl-field { display: grid; grid-template-columns: 14px minmax(0, 1fr) 44px; align-items: center; gap: 7px; color: var(--text-muted, #56636b); font: 700 10px "Inter", "Segoe UI", sans-serif; }
+        .hsl-field { display: grid; grid-template-columns: 14px minmax(0, 1fr) 44px; align-items: center; gap: 7px; color: var(--text-muted, #56636b); font: 700 10px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif); }
         .hsl-slider { --slider-track: hsl(0 0% 70%); --slider-thumb-color: hsl(200 21% 20%); width: 100%; min-width: 0; height: 24px; margin: 0; padding: 0; appearance: none; border: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
         .hsl-slider::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--slider-track); }
         .hsl-slider::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -5px; appearance: none; border: 2px solid #fff; border-radius: 50%; background: var(--slider-thumb-color); box-shadow: var(--picker-small-shadow); }
@@ -150,7 +150,7 @@ class ThemeBackgroundPicker extends HTMLElement {
           background: var(--custom-control-background, var(--bg, #fff));
           color: var(--custom-control-text, var(--text, #171717));
           box-shadow: var(--picker-shadow);
-          font: 600 12px "Inter", "Segoe UI", sans-serif;
+          font: 600 12px var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif);
           cursor: pointer;
         }
         .save-color:disabled { cursor: default; opacity: .6; }

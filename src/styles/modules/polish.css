@@ -1,7 +1,7 @@
 /* ===== Pulido visual de Agendas ===== */
 :root {
-  --agenda-font-body: "Inter", "Segoe UI", sans-serif;
-  --agenda-font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --agenda-font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --agenda-font-display: var(--agenda-font-body);
   --agenda-control-height: 46px;
   --agenda-focus: rgba(17, 17, 17, .14);
 }

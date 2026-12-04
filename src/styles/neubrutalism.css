@@ -61,7 +61,7 @@ body {
   min-height: 100vh;
   background: var(--page-background, var(--nb-cream));
   color: var(--nb-ink);
-  font-family: "Inter", "Segoe UI", sans-serif;
+  font-family: var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif);
 }
 
 .app {
@@ -226,7 +226,7 @@ textarea,
   border-radius: 4px;
   background-color: var(--nb-control);
   color: var(--nb-ink);
-  font-family: "Inter", "Segoe UI", sans-serif;
+  font-family: var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif);
   font-size: 16px;
   font-weight: 500;
   box-shadow: none;
@@ -355,7 +355,7 @@ input[type="date"] {
   border: var(--nb-border);
   border-radius: 4px;
   color: var(--nb-ink);
-  font-family: "Inter", "Segoe UI", sans-serif;
+  font-family: var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif);
   font-weight: 700;
   box-shadow: var(--nb-push-shadow);
   transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
@@ -1467,7 +1467,7 @@ body.custom-background .custom-select-wrap.active .custom-select-label {
 body input:not([placeholder=" "])::placeholder,
 body textarea::placeholder {
   color: color-mix(in srgb, var(--nb-ink) 62%, var(--nb-control));
-  font-family: "Inter", "Segoe UI", sans-serif;
+  font-family: var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif);
   font-size: 14px;
   font-weight: 500;
   opacity: 1;

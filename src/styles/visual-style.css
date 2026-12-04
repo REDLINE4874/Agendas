@@ -1,3 +1,22 @@
+:root {
+  --agenda-font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --agenda-font-display: var(--agenda-font-body);
+}
+
+html,
+body {
+  font-family: var(--agenda-font-body);
+  font-size-adjust: from-font;
+}
+
+html body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--agenda-font-display);
+}
+
+html :is(button, input, select, textarea) {
+  font-family: var(--agenda-font-body);
+}
+
 .personalization-menu {
   position: relative;
 }
@@ -26,7 +45,7 @@ body .theme-actions:has(#personalizationToggle[aria-expanded="true"]) {
   width: 22px;
   height: 22px;
   fill: none;
-  stroke: #171717;
+  stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.8;
@@ -66,7 +85,7 @@ body .theme-actions:has(#personalizationToggle[aria-expanded="true"]) {
 
 .personalization-menu__title {
   color: var(--text);
-  font: 700 15px "Space Grotesk", "Segoe UI", sans-serif;
+  font: 700 15px "Plus Jakarta Sans", "Segoe UI", sans-serif;
 }
 
 .personalization-menu__setting {
@@ -108,7 +127,9 @@ body .theme-actions:has(#personalizationToggle[aria-expanded="true"]) {
   color: var(--nb-ink);
   box-shadow: 3px 3px 0 var(--nb-ink);
   cursor: pointer;
-  font: 700 12px "Inter", "Segoe UI", sans-serif;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
   transition: transform .16s ease, box-shadow .16s ease;
 }
 
@@ -118,155 +139,592 @@ body .theme-actions:has(#personalizationToggle[aria-expanded="true"]) {
 }
 
 html[data-visual-style="soft"] {
-  --accent-color: #111111;
-  --accent-color-dark: #f5f7fa;
-  --blue: var(--accent-color);
-  --blue-light: #f3f3f3;
-  --blue-dark: var(--accent-color);
-  --green-light: #f4f9f4;
-  --green-dark: #2f6b3d;
-  --amber-light: #f5f5f5;
-  --amber-dark: #4a4a4a;
-  --red-light: #fcebeb;
-  --red-dark: #791f1f;
-  --red: #b81c1c;
-  --border: #e6e9f0;
-  --text: #101828;
-  --text-muted: #69707e;
+  color-scheme: light;
+  --accent-color: #0b57d0;
+  --accent-color-dark: #0842a0;
+  --blue: #0b57d0;
+  --blue-light: #d3e3fd;
+  --blue-dark: #0842a0;
+  --green-light: #c4eed0;
+  --green-dark: #146c2e;
+  --amber-light: #f9e2ae;
+  --amber-dark: #8f4e00;
+  --red-light: #fce8e6;
+  --red-dark: #8c1d18;
+  --red: #b3261e;
+  --border: transparent;
+  --text: #1f1f1f;
+  --text-muted: #444746;
   --bg: #ffffff;
-  --bg-2: #f2f2f2;
-  --bg-3: #f5f5f5;
-  --radius: 8px;
-  --radius-lg: 12px;
-  --shadow: 0 2px 12px rgba(0, 0, 0, .07);
-  --input-bg: #ffffff;
-  --input-border: #e0e3ea;
-  --input-text: #101828;
-  --input-focus-ring: rgba(17, 17, 17, .12);
-  --agenda-soft-border: color-mix(in srgb, var(--text) 14%, transparent);
-  --agenda-soft-input-border: color-mix(in srgb, var(--input-text) 18%, transparent);
-
-  --nb-yellow: var(--bg-3) !important;
+  --bg-2: #f8fafd;
+  --bg-3: #f0f4f9;
+  --surface: #ffffff;
+  --surface-container-low: #f6f8fc;
+  --surface-container: #f0f4f9;
+  --surface-container-high: #e8eef6;
+  --primary: #0b57d0;
+  --on-primary: #ffffff;
+  --primary-container: #d3e3fd;
+  --on-primary-container: #041e49;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --surface-shadow: 0 6px 20px rgba(31, 31, 31, .07);
+  --surface-shadow-raised: 0 10px 28px rgba(31, 31, 31, .1);
+  --input-bg: #f0f4f9;
+  --input-border: transparent;
+  --input-text: #1f1f1f;
+  --input-focus-ring: rgba(11, 87, 208, .22);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23444746' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --nb-yellow: var(--surface-container) !important;
   --nb-pink: var(--red-light) !important;
-  --nb-blue: var(--blue-light) !important;
+  --nb-blue: var(--primary-container) !important;
   --nb-green: var(--green-light) !important;
   --nb-cream: var(--bg-2) !important;
-  --nb-white: var(--bg) !important;
-  --nb-button-background: var(--bg) !important;
+  --nb-white: var(--surface) !important;
+  --nb-button-background: var(--surface-container) !important;
   --nb-ink: var(--text) !important;
-  --nb-shadow-color: rgba(16, 24, 40, .08) !important;
+  --nb-shadow-color: transparent !important;
   --nb-control: var(--input-bg) !important;
-  --nb-control-hover: var(--bg-3) !important;
-  --nb-border: 1px solid var(--agenda-soft-border) !important;
-  --nb-shadow: var(--shadow) !important;
-  --nb-shadow-hover: 0 4px 16px rgba(0, 0, 0, .1) !important;
-  --nb-push-shadow: 0 2px 7px rgba(0, 0, 0, .12) !important;
-  --nb-push-shadow-hover: 0 4px 12px rgba(0, 0, 0, .14) !important;
+  --nb-control-hover: var(--surface-container-high) !important;
+  --nb-border: 0 solid transparent !important;
+  --nb-shadow: var(--surface-shadow) !important;
+  --nb-shadow-hover: var(--surface-shadow-raised) !important;
+  --nb-push-shadow: var(--surface-shadow) !important;
+  --nb-push-shadow-hover: var(--surface-shadow-raised) !important;
   --nb-radius: var(--radius) !important;
 }
 
-html[data-visual-style="soft"] body.dark {
-  --accent-color: #f5f0e6;
-  --accent-color-dark: #f5f0e6;
-  --blue: #91b9ff;
-  --blue-light: #91b9ff;
-  --blue-dark: #f5f0e6;
-  --green-light: #a4e5b8;
-  --green-dark: #f5f0e6;
-  --amber-light: #f5e642;
-  --amber-dark: #f5f0e6;
-  --red-light: #ff91a4;
-  --red-dark: #f5f0e6;
-  --red: #ff91a4;
-  --border: rgba(255, 255, 255, .12);
-  --text: #f5f0e6;
-  --text-muted: #e4dfd5;
-  --bg: #363636;
-  --bg-2: #292929;
-  --bg-3: #414141;
-  --shadow: 0 16px 36px rgba(0, 0, 0, .4);
-  --input-bg: #2d2d2d;
-  --input-border: rgba(255, 255, 255, .14);
-  --input-text: #f5f0e6;
-  --input-focus-ring: rgba(145, 185, 255, .35);
-  --agenda-soft-border: color-mix(in srgb, var(--text) 14%, transparent);
-  --agenda-soft-input-border: color-mix(in srgb, var(--input-text) 18%, transparent);
+html[data-visual-style="soft"]:has(body.dark) {
+  color-scheme: dark;
+}
 
-  --nb-yellow: #f5e642 !important;
-  --nb-pink: #ff91a4 !important;
-  --nb-blue: #91b9ff !important;
-  --nb-green: #a4e5b8 !important;
-  --nb-cream: #f5f0e6 !important;
-  --nb-white: #363636 !important;
-  --nb-button-background: #252525 !important;
-  --nb-ink: #f5f0e6 !important;
-  --nb-shadow-color: rgba(0, 0, 0, .3) !important;
-  --nb-control: #2d2d2d !important;
-  --nb-control-hover: #414141 !important;
-  --nb-border: 1px solid var(--agenda-soft-border) !important;
-  --nb-shadow: var(--shadow) !important;
-  --nb-shadow-hover: 0 18px 42px rgba(0, 0, 0, .45) !important;
-  --nb-push-shadow: 0 2px 7px rgba(0, 0, 0, .3) !important;
-  --nb-push-shadow-hover: 0 4px 12px rgba(0, 0, 0, .38) !important;
+html[data-visual-style="soft"] body.dark {
+  --accent-color: #a8c7fa;
+  --accent-color-dark: #d3e3fd;
+  --blue: #a8c7fa;
+  --blue-light: #0842a0;
+  --blue-dark: #d3e3fd;
+  --green-light: #0f5223;
+  --green-dark: #a8dab5;
+  --amber-light: #633b00;
+  --amber-dark: #ffddb0;
+  --red-light: #601410;
+  --red-dark: #f2b8b5;
+  --red: #f2b8b5;
+  --border: transparent;
+  --text: #e3e3e3;
+  --text-muted: #c4c7c5;
+  --bg: #1e1f20;
+  --bg-2: #131314;
+  --bg-3: #282a2c;
+  --surface: #1e1f20;
+  --surface-container-low: #191a1b;
+  --surface-container: #1e1f20;
+  --surface-container-high: #282a2c;
+  --primary: #a8c7fa;
+  --on-primary: #062e6f;
+  --primary-container: #0842a0;
+  --on-primary-container: #d3e3fd;
+  --surface-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+  --surface-shadow-raised: 0 12px 30px rgba(0, 0, 0, .32);
+  --input-bg: #282a2c;
+  --input-border: transparent;
+  --input-text: #e3e3e3;
+  --input-focus-ring: rgba(168, 199, 250, .3);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c4c7c5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --nb-yellow: var(--surface-container) !important;
+  --nb-pink: var(--red-light) !important;
+  --nb-blue: var(--primary-container) !important;
+  --nb-green: var(--green-light) !important;
+  --nb-cream: var(--bg-2) !important;
+  --nb-white: var(--surface) !important;
+  --nb-button-background: var(--surface-container) !important;
+  --nb-ink: var(--text) !important;
+  --nb-shadow-color: transparent !important;
+  --nb-control: var(--input-bg) !important;
+  --nb-control-hover: var(--surface-container-high) !important;
+  --nb-border: 0 solid transparent !important;
+}
+
+html[data-visual-style="soft"] body.dark #toast.ok {
+  color: var(--green-dark);
+}
+
+html[data-visual-style="soft"] body.dark #toast.err {
+  color: var(--red-dark);
+}
+
+html[data-visual-style="soft"] body.dark .modal-header h3,
+html[data-visual-style="soft"] body.dark .modal h2,
+html[data-visual-style="soft"] body.dark .confirm-modal h2 {
+  color: var(--text);
 }
 
 html[data-visual-style="soft"] body {
-  --border: var(--agenda-soft-border) !important;
-  --input-border: var(--agenda-soft-input-border) !important;
-  --nb-shadow-color: rgba(16, 24, 40, .08) !important;
-  --nb-shadow: var(--agenda-soft-shadow) !important;
-  --nb-shadow-hover: var(--agenda-soft-shadow-hover) !important;
-  --nb-push-shadow: 0 2px 7px rgba(0, 0, 0, .12) !important;
-  --nb-push-shadow-hover: 0 4px 12px rgba(0, 0, 0, .14) !important;
-  --nb-border: 1px solid var(--agenda-soft-border) !important;
-  --shadow: var(--agenda-soft-shadow) !important;
-  --shadow-nav: var(--agenda-soft-shadow) !important;
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
 }
 
-html[data-visual-style="soft"] body.dark {
-  --nb-shadow-color: rgba(0, 0, 0, .3) !important;
-  --nb-shadow: var(--agenda-soft-shadow) !important;
-  --nb-shadow-hover: var(--agenda-soft-shadow-hover) !important;
-  --nb-push-shadow: 0 2px 7px rgba(0, 0, 0, .3) !important;
-  --nb-push-shadow-hover: 0 4px 12px rgba(0, 0, 0, .38) !important;
-  --shadow: var(--agenda-soft-shadow) !important;
-  --shadow-nav: var(--agenda-soft-shadow) !important;
+html[data-visual-style="soft"] :is(h1, h2, h3, h4) {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+html[data-visual-style="soft"] .header h1 {
+  color: var(--text);
+}
+
+html[data-visual-style="soft"] .header p {
+  color: var(--text-muted);
+}
+
+html[data-visual-style="soft"] .header {
+  border: 0 !important;
+  border-radius: var(--radius-lg);
+  background: var(--surface) !important;
+  box-shadow: var(--surface-shadow) !important;
+}
+
+html[data-visual-style="soft"] .current-user {
+  border: 0 !important;
+  border-radius: 999px;
+  background: var(--surface-container-high) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+
+html[data-visual-style="soft"] .current-user::before {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+html[data-visual-style="soft"] body.dark:not(.custom-background) {
+  background: var(--bg-2) !important;
+}
+
+html[data-visual-style="soft"] body.custom-background {
+  --surface: var(--bg);
+  --surface-container-low: var(--bg-2);
+  --surface-container: var(--bg-2);
+  --surface-container-high: var(--bg-3);
+  --primary: var(--blue);
+  --primary-container: var(--blue-light);
+  --on-primary-container: var(--text);
+}
+
+html[data-visual-style="soft"] :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+html[data-visual-style="soft"] ::selection {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+html[data-visual-style="soft"] :is(
+  .theme-actions,
+  .tabs,
+  .card,
+  .mes-group,
+  .modal-content,
+  .confirm-modal,
+  .custom-select__menu,
+  .agenda-calendar,
+  .site-auth-card,
+  .empty,
+  .loading-state,
+  #toast,
+  .personalization-menu__panel
+) {
+  border: 0 !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--surface) !important;
+  color: var(--text);
+  box-shadow: var(--surface-shadow) !important;
+}
+
+html[data-visual-style="soft"] .theme-actions,
+html[data-visual-style="soft"] .tabs,
+html[data-visual-style="soft"] .mes-header,
+html[data-visual-style="soft"] .modal-header,
+html[data-visual-style="soft"] .modal-footer {
+  background: var(--surface-container) !important;
+}
+
+html[data-visual-style="soft"] .theme-actions {
+  border-radius: 999px !important;
+}
+
+html[data-visual-style="soft"] :is(
+  .btn,
+  .agenda-auth-button,
+  .agenda-install-button,
+  .custom-select,
+  .date-picker-btn,
+  .site-auth-submit,
+  .site-auth-link,
+  .visual-style-toggle,
+  .personalization-menu__trigger,
+  .btn-icon,
+  .modal-close,
+  .agenda-calendar__nav,
+  .agenda-calendar__day,
+  .agenda-calendar__text-btn,
+  .copy-phone-row
+) {
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-family: inherit;
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+html[data-visual-style="soft"] :is(
+  .btn,
+  .agenda-auth-button,
+  .agenda-install-button,
+  .custom-select,
+  .date-picker-btn,
+  .site-auth-link,
+  .btn-icon,
+  .modal-close,
+  .agenda-calendar__nav,
+  .agenda-calendar__day,
+  .agenda-calendar__text-btn,
+  .copy-phone-row
+) {
+  background: var(--surface-container) !important;
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] :is(
+  .btn-primary,
+  .site-auth-submit
+) {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+}
+
+html[data-visual-style="soft"] .btn-danger {
+  background: var(--red-light) !important;
+  color: var(--red-dark) !important;
+}
+
+html[data-visual-style="soft"] :is(
+  .btn,
+  .agenda-auth-button,
+  .agenda-install-button,
+  .site-auth-submit,
+  .site-auth-link,
+  .btn-icon,
+  .modal-close,
+  .agenda-calendar__nav,
+  .agenda-calendar__day,
+  .agenda-calendar__text-btn,
+  .copy-phone-row,
+  .custom-option,
+  .tab,
+  .personalization-menu__trigger,
+  .visual-style-toggle
+):is(:hover, :active, :focus-visible) {
+  transform: none !important;
+}
+
+html[data-visual-style="soft"] :is(
+  .btn,
+  .agenda-auth-button,
+  .agenda-install-button,
+  .custom-select,
+  .date-picker-btn,
+  .site-auth-submit,
+  .site-auth-link,
+  .btn-icon,
+  .modal-close,
+  .agenda-calendar__nav,
+  .agenda-calendar__day,
+  .agenda-calendar__text-btn,
+  .copy-phone-row
+):hover:not(:disabled) {
+  background: var(--surface-container-high) !important;
+}
+
+html[data-visual-style="soft"] .btn-primary:hover:not(:disabled),
+html[data-visual-style="soft"] .site-auth-submit:hover:not(:disabled) {
+  background: var(--primary) !important;
+  box-shadow: 0 2px 8px var(--input-focus-ring) !important;
+}
+
+html[data-visual-style="soft"] :is(
+  .input-container label,
+  .custom-select-label
+) {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html[data-visual-style="soft"] :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+  select,
+  textarea,
+  .custom-select
+) {
+  border: 0 !important;
+  border-radius: var(--radius) !important;
+  background-color: var(--input-bg) !important;
+  color: var(--input-text) !important;
+  box-shadow: none !important;
+}
+
+html[data-visual-style="soft"] select {
+  background-image: var(--select-arrow) !important;
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 12px;
+}
+
+html[data-visual-style="soft"] .custom-select__menu {
+  border: 0 !important;
+  background: var(--surface-container) !important;
+  color: var(--text) !important;
+  box-shadow: var(--surface-shadow-raised) !important;
+}
+
+html[data-visual-style="soft"] .custom-option {
+  border: 0 !important;
+  border-radius: 12px !important;
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] .custom-option:is(:hover, .is-selected) {
+  background: var(--primary-container) !important;
+  color: var(--on-primary-container) !important;
+}
+
+html[data-visual-style="soft"] :is(input, select, textarea, .custom-select):focus-visible {
+  outline: 2px solid var(--blue) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--input-focus-ring) !important;
+}
+
+html[data-visual-style="soft"] :focus-visible {
+  outline: 2px solid var(--blue) !important;
+  outline-offset: 2px;
+}
+
+html[data-visual-style="soft"] .tabs {
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 0 !important;
+  box-shadow: var(--surface-shadow) !important;
+}
+
+html[data-visual-style="soft"] .tab {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+}
+
+html[data-visual-style="soft"] .tab.active {
+  background: var(--primary-container) !important;
+  color: var(--on-primary-container) !important;
+}
+
+html[data-visual-style="soft"] .tab:hover:not(:disabled) {
+  background: var(--surface-container-high) !important;
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] :is(.header h1, .site-auth-card h1) {
+  letter-spacing: normal;
+}
+
+html[data-visual-style="soft"] :is(.header p, .site-auth-page-name) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html[data-visual-style="soft"] :is(.mes-header, .modal-header, .modal-footer, .form-actions) {
+  border-color: transparent !important;
+}
+
+html[data-visual-style="soft"] .mes-header {
+  color: var(--text);
+}
+
+html[data-visual-style="soft"] :is(th, td) {
+  border-color: transparent !important;
+}
+
+html[data-visual-style="soft"] tr:hover td {
+  background: var(--surface-container) !important;
+  color: var(--text);
+}
+
+html[data-visual-style="soft"] .badge-interesado,
+html[data-visual-style="soft"] .tab-badge {
+  background: var(--primary-container) !important;
+  color: var(--on-primary-container) !important;
+}
+
+html[data-visual-style="soft"] .badge-proceso {
+  background: var(--amber-light) !important;
+  color: var(--amber-dark) !important;
+}
+
+html[data-visual-style="soft"] .badge-cerrado {
+  background: var(--green-light) !important;
+  color: var(--green-dark) !important;
+}
+
+html[data-visual-style="soft"] .badge-perdido {
+  background: var(--red-light) !important;
+  color: var(--red-dark) !important;
+}
+
+html[data-visual-style="soft"] .step-num {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
 }
 
 html[data-visual-style="soft"] .personalization-menu__panel,
 html[data-visual-style="soft"] .personalization-menu__trigger,
 html[data-visual-style="soft"] .visual-style-toggle {
-  border: 1px solid var(--agenda-soft-border) !important;
+  border: 0 !important;
   border-radius: var(--radius) !important;
-  box-shadow: var(--agenda-soft-shadow) !important;
+  background: var(--surface-container) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+
+html[data-visual-style="soft"] .visual-style-toggle {
+  min-width: 90px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 html[data-visual-style="soft"] theme-background-picker {
-  --picker-shadow: var(--agenda-soft-shadow);
-  --picker-shadow-hover: var(--agenda-soft-shadow-hover);
-  --picker-shadow-active: 0 2px 5px rgba(0, 0, 0, .12);
+  --picker-shadow: var(--surface-shadow);
+  --picker-shadow-hover: var(--surface-shadow-raised);
+  --picker-shadow-active: none;
   --picker-hover-transform: none;
   --picker-active-transform: none;
-  --picker-popover-shadow: var(--agenda-soft-shadow);
-  --picker-control-shadow: 0 2px 6px rgba(0, 0, 0, .1);
-  --picker-small-shadow: 0 1px 3px rgba(0, 0, 0, .12);
-  --picker-swatch-shadow: 0 0 0 2px var(--bg, #fff);
+  --picker-popover-shadow: var(--surface-shadow-raised);
+  --picker-control-shadow: none;
+  --picker-small-shadow: none;
+  --picker-swatch-shadow: 0 0 0 2px var(--surface);
 }
 
 html[data-visual-style="soft"] theme-toggle {
   --switch-border: 0;
-  --switch-shadow: var(--agenda-soft-shadow);
-  --switch-shadow-hover: var(--agenda-soft-shadow-hover);
-  --switch-shadow-active: 0 2px 5px rgba(0, 0, 0, .12);
+  --switch-shadow: var(--surface-shadow);
+  --switch-shadow-hover: var(--surface-shadow-raised);
+  --switch-shadow-active: none;
   --switch-hover-transform: none;
   --switch-active-transform: none;
   --knob-border: 0;
-  --switch-light-background: var(--bg-2);
-  --switch-dark-background: var(--bg-2);
-  --knob-light-background: var(--bg);
+  --switch-light-background: var(--surface-container);
+  --switch-dark-background: var(--surface-container);
+  --knob-light-background: var(--surface);
   --knob-light-color: var(--text);
-  --knob-dark-background: var(--bg);
+  --knob-dark-background: var(--surface);
   --knob-dark-color: var(--text);
+}
+
+html[data-visual-style="soft"] body.custom-background :is(
+  .theme-actions,
+  .tabs,
+  .card,
+  .mes-group,
+  .modal-content,
+  .confirm-modal,
+  .agenda-calendar,
+  .site-auth-card,
+  .empty,
+  .loading-state,
+  #toast,
+  .personalization-menu__panel
+) {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] body.custom-background :is(
+  .btn,
+  .agenda-auth-button,
+  .agenda-install-button,
+  .site-auth-submit,
+  .site-auth-link,
+  .custom-select,
+  .date-picker-btn,
+  .btn-icon,
+  .modal-close,
+  .copy-phone-row,
+  .tab.active
+) {
+  background: var(--bg-3) !important;
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] body.custom-background :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+  select,
+  textarea,
+  .custom-select,
+  .custom-select__menu
+) {
+  background-color: var(--input-bg) !important;
+  color: var(--input-text) !important;
+}
+
+html[data-visual-style="soft"] body.custom-background .custom-select__menu {
+  background: var(--input-bg) !important;
+}
+
+html[data-visual-style="soft"] body.custom-background .custom-option:is(:hover, .is-selected) {
+  background: var(--bg-3) !important;
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] body.dark .btn-primary,
+html[data-visual-style="soft"] body.dark .site-auth-submit {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+}
+
+html[data-visual-style="soft"] body.dark .btn-danger {
+  background: var(--red-light) !important;
+  color: var(--red-dark) !important;
+}
+
+html[data-visual-style="soft"] body.dark .date-picker-btn,
+html[data-visual-style="soft"] body.dark .current-user {
+  background: var(--surface-container) !important;
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] body.dark .current-user {
+  background: var(--surface-container-high) !important;
+}
+
+html[data-visual-style="soft"] body.dark .tab-badge,
+html[data-visual-style="soft"] body.dark .badge,
+html[data-visual-style="soft"] body.dark .site-auth-page-name,
+html[data-visual-style="soft"] body.dark .mes-header h3,
+html[data-visual-style="soft"] body.dark .mes-header span,
+html[data-visual-style="soft"] body.dark th {
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] .personalization-menu__trigger svg {
+  stroke: currentColor;
 }
 
 @media (max-width: 700px) {
@@ -278,352 +736,34 @@ html[data-visual-style="soft"] theme-toggle {
   }
 }
 
-html[data-visual-style="soft"] {
-  --agenda-soft-shadow: 0 8px 22px rgba(0, 0, 0, .12);
-  --agenda-soft-shadow-hover: 0 12px 28px rgba(0, 0, 0, .16);
-}
+@media (forced-colors: active) {
+  html[data-visual-style="soft"] :is(
+    .btn,
+    .agenda-auth-button,
+    .agenda-install-button,
+    .custom-select,
+    .date-picker-btn,
+    .site-auth-submit,
+    .visual-style-toggle,
+    input,
+    select,
+    textarea
+  ) {
+    border: 1px solid ButtonText !important;
+  }
 
-html[data-visual-style="soft"] body.dark,
-html[data-visual-style="soft"] body.custom-background-dark {
-  --agenda-soft-shadow: 0 10px 24px rgba(0, 0, 0, .3);
-  --agenda-soft-shadow-hover: 0 14px 30px rgba(0, 0, 0, .38);
-}
-
-html[data-visual-style="soft"] *,
-html[data-visual-style="soft"] *::before,
-html[data-visual-style="soft"] *::after {
-  box-shadow: none !important;
-}
-
-html[data-visual-style="soft"] :is(
-  .theme-actions,
-  .tabs,
-  .card,
-  .mes-group,
-  .modal-content,
-  .confirm-modal,
-  .custom-select__menu,
-  .agenda-calendar,
-  .copy-phone-row,
-  .site-auth-card,
-  .empty,
-  .loading-state,
-  #toast,
-  .personalization-menu__panel
-) {
-  border: 1px solid var(--agenda-soft-border) !important;
-  border-radius: var(--radius-lg) !important;
-  box-shadow: var(--agenda-soft-shadow) !important;
-}
-
-html[data-visual-style="soft"] :is(
-  .btn,
-  .agenda-auth-button,
-  .agenda-install-button,
-  .custom-select,
-  .date-picker-btn,
-  .site-auth-submit,
-  .visual-style-toggle
-) {
-  border: 1px solid var(--agenda-soft-border) !important;
-  border-radius: var(--radius) !important;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, .12) !important;
-}
-
-html[data-visual-style="soft"] :is(
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
-  select,
-  textarea
-) {
-  border: 1px solid var(--agenda-soft-input-border) !important;
-  border-radius: var(--radius) !important;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .08) !important;
-}
-
-html[data-visual-style="soft"] :is(
-  .personalization-menu__panel,
-  .personalization-menu__trigger,
-  .visual-style-toggle,
-  .theme-actions,
-  .tabs,
-  .card,
-  .mes-group,
-  .modal-content,
-  .confirm-modal,
-  .custom-select__menu,
-  .agenda-calendar,
-  .copy-phone-row,
-  .site-auth-card,
-  .btn,
-  .agenda-auth-button,
-  .agenda-install-button,
-  .custom-select,
-  .date-picker-btn,
-  .site-auth-submit,
-  .btn-icon,
-  .modal-close,
-  .agenda-calendar__nav,
-  .agenda-calendar__day,
-  .agenda-calendar__text-btn,
-  .tab,
-  .badge,
-  .tab-badge,
-  .empty svg,
-  .site-auth-page-name,
-  #toast
-) {
-  border-radius: var(--radius) !important;
-}
-
-html[data-visual-style="soft"] :is(
-  .btn,
-  .site-auth-submit,
-  .site-auth-link,
-  .agenda-auth-button,
-  .agenda-install-button,
-  .btn-icon,
-  .copy-phone-row,
-  .modal-close,
-  .personalization-menu__trigger,
-  .agenda-calendar__nav,
-  .agenda-calendar__day,
-  .agenda-calendar__text-btn,
-  .custom-select,
-  .custom-option,
-  .tab
-):is(:hover, :active, :focus-visible) {
-  transform: none !important;
-}
-
-html[data-visual-style="soft"] :is(
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
-  select,
-  textarea,
-  .custom-select
-):hover:not(:disabled) {
-  transform: none !important;
-  border-color: var(--input-border) !important;
-}
-
-html[data-visual-style="soft"] .header h1,
-html[data-visual-style="soft"] .site-auth-card h1 {
-  letter-spacing: normal;
-}
-
-html[data-visual-style="soft"] .header p,
-html[data-visual-style="soft"] .site-auth-page-name {
-  letter-spacing: normal;
-  text-transform: none;
-}
-
-html[data-visual-style="soft"] .tab {
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-muted);
-  box-shadow: none;
-}
-
-html[data-visual-style="soft"] .tab.active {
-  border-color: transparent;
-  background: var(--bg-3);
-  color: var(--text);
-  box-shadow: inset 0 -3px 0 var(--blue) !important;
-}
-
-html[data-visual-style="soft"] .tab:hover:not(:disabled) {
-  border-color: transparent;
-  background: var(--bg-3);
-  color: var(--text);
-  box-shadow: none;
-}
-
-html[data-visual-style="soft"] .empty .empty-icon--clock circle {
-  fill: var(--nb-yellow);
-}
-
-html[data-visual-style="soft"] body :is(.input-container label, .custom-select-label) {
-  border: 0 !important;
-  border-radius: var(--radius) !important;
-  background: var(--bg) !important;
-  box-shadow: none !important;
-  color: var(--text) !important;
-  letter-spacing: normal;
-  text-transform: none;
-}
-
-html[data-visual-style="soft"] body .date-picker-btn {
-  border: 1px solid var(--agenda-soft-border) !important;
-  background: var(--bg-3) !important;
-  color: var(--text) !important;
-}
-
-html[data-visual-style="soft"] body .current-user {
-  border: 1px solid var(--agenda-soft-border) !important;
-  background: var(--bg-3) !important;
-  color: var(--text) !important;
-  box-shadow: none !important;
-}
-
-html[data-visual-style="soft"] body.custom-background {
-  --custom-control-background: var(--input-bg) !important;
-  --custom-control-hover: color-mix(in srgb, var(--input-bg) 90%, var(--input-text)) !important;
-  --custom-control-text: var(--input-text) !important;
-}
-
-html[data-visual-style="soft"] body.custom-background :is(
-  .btn,
-  .agenda-auth-button,
-  .agenda-install-button,
-  .site-auth-submit,
-  .site-auth-link,
-  .custom-select,
-  .date-picker-btn,
-  .btn-icon,
-  .copy-phone-row,
-  .modal-close,
-  .tab.active
-) {
-  background: var(--custom-control-background) !important;
-  color: var(--custom-control-text) !important;
-}
-
-html[data-visual-style="soft"] body.custom-background .custom-select__menu {
-  background: var(--custom-control-background) !important;
-  color: var(--custom-control-text) !important;
-}
-
-html[data-visual-style="soft"] body.custom-background :is(
-  .custom-select__value,
-  .custom-select__arrow,
-  .custom-option
-) {
-  color: var(--custom-control-text) !important;
-}
-
-html[data-visual-style="soft"] body.custom-background .custom-option.is-selected {
-  background: var(--custom-control-background) !important;
-}
-
-html[data-visual-style="soft"] body.custom-background :is(
-  .btn,
-  .agenda-auth-button,
-  .agenda-install-button,
-  .site-auth-submit,
-  .site-auth-link,
-  .custom-select,
-  .date-picker-btn,
-  .btn-icon,
-  .copy-phone-row,
-  .modal-close,
-  .tab.active,
-  .custom-option:hover,
-  .custom-option.is-selected
-):is(:hover, :active, :focus-visible) {
-  background: var(--custom-control-hover) !important;
-  color: var(--custom-control-text) !important;
-}
-
-html[data-visual-style="soft"] .date-picker-btn {
-  transform: translateY(-50%);
-  transition: transform .16s ease, background-color .16s ease, color .16s ease, box-shadow .16s ease;
-}
-
-html[data-visual-style="soft"] .date-picker-btn:hover:not(:disabled) {
-  transform: translateY(-50%) scale(1.08);
-}
-
-html[data-visual-style="soft"] .date-picker-btn:active:not(:disabled) {
-  transform: translateY(-50%) scale(.96);
-}
-
-html[data-visual-style="soft"] body.dark .date-picker-btn {
-  background: var(--nb-yellow) !important;
-  color: #171717 !important;
-}
-
-html[data-visual-style="soft"] body.dark .current-user {
-  background: var(--nb-green) !important;
-}
-
-html[data-visual-style="soft"] body.dark .visual-style-toggle,
-html[data-visual-style="soft"] body.dark .personalization-menu__trigger {
-  color: #171717;
-}
-
-html[data-visual-style="soft"] body.dark .visual-style-toggle {
-  background: var(--nb-blue);
-}
-
-html[data-visual-style="soft"] body.dark .personalization-menu__trigger {
-  background: var(--nb-yellow);
-}
-
-html[data-visual-style="soft"] body.dark .btn-primary,
-html[data-visual-style="soft"] body.dark .site-auth-submit {
-  background: var(--nb-yellow) !important;
-  color: #171717 !important;
-}
-
-html[data-visual-style="soft"] body.dark .btn-danger {
-  background: var(--nb-pink) !important;
-  color: #171717 !important;
-}
-
-html[data-visual-style="soft"] body.dark .tab.active {
-  background: var(--nb-yellow);
-  color: #171717;
-  box-shadow: none !important;
-}
-
-html[data-visual-style="soft"] body.dark .tab:hover:not(:disabled) {
-  background: var(--nb-blue);
-  color: #171717;
-}
-
-html[data-visual-style="soft"] body.dark .mes-header {
-  background: var(--nb-yellow);
-}
-
-html[data-visual-style="soft"] .personalization-menu__trigger svg {
-  stroke: currentColor;
-}
-
-html[data-visual-style="soft"] body.dark .tab-badge,
-html[data-visual-style="soft"] body.dark .badge,
-html[data-visual-style="soft"] body.dark .site-auth-page-name,
-html[data-visual-style="soft"] body.dark .mes-header h3,
-html[data-visual-style="soft"] body.dark .mes-header span,
-html[data-visual-style="soft"] body.dark th,
-html[data-visual-style="soft"] body.dark .current-user {
-  color: #171717 !important;
-}
-
-html[data-visual-style="soft"] body.dark tr:hover td {
-  background: var(--bg-3);
-  color: var(--text);
-}
-
-html[data-visual-style="soft"] body.dark theme-toggle {
-  --switch-light-background: var(--nb-blue);
-  --switch-dark-background: var(--nb-blue);
-  --knob-light-background: var(--nb-yellow);
-  --knob-light-color: #171717;
-  --knob-dark-background: var(--nb-pink);
-  --knob-dark-color: #171717;
-}
-
-html[data-visual-style="soft"] .btn:hover:not(:disabled),
-html[data-visual-style="soft"] .visual-style-toggle:hover {
-  box-shadow: var(--nb-push-shadow-hover) !important;
-}
-
-html[data-visual-style="soft"] :focus-visible {
-  outline: 2px solid var(--blue) !important;
-  outline-offset: 2px;
+  html[data-visual-style="soft"] :focus-visible {
+    outline: 2px solid Highlight !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-visual-style="soft"] .date-picker-btn {
-    transition: none;
+  html[data-visual-style="soft"] *,
+  html[data-visual-style="soft"] *::before,
+  html[data-visual-style="soft"] *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

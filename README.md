@@ -67,7 +67,7 @@ Agendas/
 
 La lógica JavaScript está separada en módulos dentro de `src/js/modules/`. Los estilos están organizados en `src/styles/modules/` y se cargan desde `src/styles/main.css` mediante `@import`.
 
-El menú **Personalización** agrupa el estilo visual y el selector de fondo. La elección entre los estilos brutalista y suave se guarda localmente en el navegador; el modo suave usa una paleta neutra en claro y retoma los colores del brutalismo en oscuro, manteniendo contornos finos, esquinas redondeadas y sombras sutiles, sin efectos de desplazamiento.
+El menú **Personalización** agrupa el estilo visual y el selector de fondo. La elección entre los estilos brutalista y suave se guarda localmente en el navegador. Ambos estilos usan Plus Jakarta Sans; el modo suave aplica una jerarquía de superficies Material Design 3, temas claro y oscuro sin bordes visibles y estados de foco accesibles.
 
 Con un fondo personalizado en modo suave, los botones, selectores y opciones comparten la superficie y el texto de alto contraste de los campos.
 
@@ -135,4 +135,4 @@ Un usuario puede compartir cualquiera de sus prospectos con otro usuario registr
 
 - [Supabase JS v2](https://github.com/supabase/supabase-js) — cliente de base de datos y autenticación (cargado desde CDN).
 - [Google Material Symbols Rounded](https://fonts.google.com/icons) — iconos de la interfaz.
-- [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) e [Inter](https://fonts.google.com/specimen/Inter) — tipografías.
+- [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) — tipografía de la aplicación.

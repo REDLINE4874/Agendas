@@ -31,7 +31,7 @@
   }
 
   /* ===== Base ===== */
-  body { font-family: "Quicksand", sans-serif; background: var(--page-background, var(--bg-2)); color: var(--text); min-height: 100vh; }
+  body { font-family: var(--agenda-font-body, "Plus Jakarta Sans", "Segoe UI", sans-serif); background: var(--page-background, var(--bg-2)); color: var(--text); min-height: 100vh; }
   .app { max-width: 1300px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 
   /* ===== Encabezado ===== */

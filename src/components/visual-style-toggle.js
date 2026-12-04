@@ -2,10 +2,10 @@
   const STORAGE_KEY = "agenda-visual-style";
   const NEW_BADGE_EXPIRES_AT = Date.parse("2026-11-27T05:22:41.483Z");
   const root = document.documentElement;
-  let initialStyle = "brutalist";
+  let initialStyle = "soft";
 
   try {
-    initialStyle = localStorage.getItem(STORAGE_KEY) === "soft" ? "soft" : "brutalist";
+    initialStyle = localStorage.getItem(STORAGE_KEY) === "brutalist" ? "brutalist" : "soft";
   } catch (error) {
     console.error("No se pudo recuperar el estilo visual guardado.", error);
   }
