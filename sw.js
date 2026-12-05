@@ -1,11 +1,11 @@
-const CACHE_NAME = 'agenda-pwa-v35';
+const CACHE_NAME = 'agenda-pwa-v36';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './src/styles/main.css?v=23',
   './src/styles/neubrutalism.css?v=28',
-  './src/styles/visual-style.css?v=13',
+  './src/styles/visual-style.css?v=20',
   './src/styles/site-auth.css?v=3',
   './src/js/supabase-config.js?v=2',
   './src/js/site-auth.js?v=8',

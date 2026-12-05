@@ -199,11 +199,11 @@ html[data-visual-style="soft"]:has(body.dark) {
 }
 
 html[data-visual-style="soft"] body.dark {
-  --accent-color: #a8c7fa;
-  --accent-color-dark: #d3e3fd;
-  --blue: #a8c7fa;
-  --blue-light: #0842a0;
-  --blue-dark: #d3e3fd;
+  --accent-color: #f5e642;
+  --accent-color-dark: #f5e642;
+  --blue: #f5e642;
+  --blue-light: rgba(245, 230, 66, .18);
+  --blue-dark: #f5e642;
   --green-light: #0f5223;
   --green-dark: #a8dab5;
   --amber-light: #633b00;
@@ -221,21 +221,21 @@ html[data-visual-style="soft"] body.dark {
   --surface-container-low: #191a1b;
   --surface-container: #1e1f20;
   --surface-container-high: #282a2c;
-  --primary: #a8c7fa;
-  --on-primary: #062e6f;
-  --primary-container: #0842a0;
-  --on-primary-container: #d3e3fd;
+  --primary: #f5e642;
+  --on-primary: #171717;
+  --primary-container: #5c5200;
+  --on-primary-container: #fff2ad;
   --surface-shadow: 0 8px 24px rgba(0, 0, 0, .24);
   --surface-shadow-raised: 0 12px 30px rgba(0, 0, 0, .32);
   --input-bg: #282a2c;
   --input-border: transparent;
   --input-text: #e3e3e3;
-  --input-focus-ring: rgba(168, 199, 250, .3);
+  --input-focus-ring: rgba(245, 230, 66, .3);
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c4c7c5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  --nb-yellow: var(--surface-container) !important;
-  --nb-pink: var(--red-light) !important;
-  --nb-blue: var(--primary-container) !important;
-  --nb-green: var(--green-light) !important;
+  --nb-yellow: #f5e642 !important;
+  --nb-pink: #ff91a4 !important;
+  --nb-blue: #f5e642 !important;
+  --nb-green: #a4e5b8 !important;
   --nb-cream: var(--bg-2) !important;
   --nb-white: var(--surface) !important;
   --nb-button-background: var(--surface-container) !important;
@@ -333,7 +333,7 @@ html[data-visual-style="soft"] :is(
   .site-auth-card,
   .empty,
   .loading-state,
-  #toast,
+  :where(#toast),
   .personalization-menu__panel
 ) {
   border: 0 !important;
@@ -596,10 +596,7 @@ html[data-visual-style="soft"] .step-num {
 html[data-visual-style="soft"] .personalization-menu__panel,
 html[data-visual-style="soft"] .personalization-menu__trigger,
 html[data-visual-style="soft"] .visual-style-toggle {
-<<<<<<< HEAD
   border: 0 !important;
-=======
->>>>>>> ca00b65abc468eca1fa92ee6a7854480cf0893cd
   border-radius: var(--radius) !important;
   background: var(--surface-container) !important;
   color: var(--text) !important;
@@ -739,7 +736,6 @@ html[data-visual-style="soft"] .personalization-menu__trigger svg {
   }
 }
 
-<<<<<<< HEAD
 @media (forced-colors: active) {
   html[data-visual-style="soft"] :is(
     .btn,
@@ -759,7 +755,8 @@ html[data-visual-style="soft"] .personalization-menu__trigger svg {
   html[data-visual-style="soft"] :focus-visible {
     outline: 2px solid Highlight !important;
   }
-=======
+}
+
 html[data-visual-style="soft"] {
   --agenda-soft-shadow:
     0 2px 6px rgba(15, 23, 42, .04),
@@ -816,7 +813,7 @@ html[data-visual-style="soft"] :is(
   .site-auth-card,
   .empty,
   .loading-state,
-  #toast,
+  :where(#toast),
   .personalization-menu__panel
 ) {
   border-radius: var(--radius-lg) !important;
@@ -875,7 +872,7 @@ html[data-visual-style="soft"] :is(
   .tab-badge,
   .empty svg,
   .site-auth-page-name,
-  #toast
+  :where(#toast)
 ) {
   border-radius: var(--radius) !important;
 }
@@ -1073,13 +1070,13 @@ html[data-visual-style="soft"] body.dark .btn-danger {
 }
 
 html[data-visual-style="soft"] body.dark .tab.active {
-  background: var(--nb-yellow);
-  color: #171717;
+  background: var(--nb-yellow) !important;
+  color: #171717 !important;
   box-shadow: none !important;
 }
 
 html[data-visual-style="soft"] body.dark .tab.active .tab-badge {
-  background: var(--nb-pink) !important;
+  background: var(--nb-yellow) !important;
   color: #171717 !important;
 }
 
@@ -1089,7 +1086,12 @@ html[data-visual-style="soft"] body.dark .tab:hover:not(:disabled) {
 }
 
 html[data-visual-style="soft"] body.dark .mes-header {
-  background: var(--nb-yellow);
+  background: var(--nb-yellow) !important;
+}
+
+html[data-visual-style="soft"] body.dark .tab-badge {
+  background: var(--nb-yellow) !important;
+  color: #171717 !important;
 }
 
 html[data-visual-style="soft"] .personalization-menu__trigger svg {
@@ -1097,7 +1099,6 @@ html[data-visual-style="soft"] .personalization-menu__trigger svg {
 }
 
 html[data-visual-style="soft"] body.dark .tab-badge,
-html[data-visual-style="soft"] body.dark .badge,
 html[data-visual-style="soft"] body.dark .site-auth-page-name,
 html[data-visual-style="soft"] body.dark .mes-header h3,
 html[data-visual-style="soft"] body.dark .mes-header span,
@@ -1151,16 +1152,67 @@ html[data-visual-style="soft"] :is(
   .site-auth-card,
   .empty,
   .loading-state,
-  #toast,
+  :where(#toast),
   .personalization-menu__panel
 ):hover {
   box-shadow: var(--agenda-soft-shadow-hover) !important;
 }
 
+html[data-visual-style="soft"] :is(
+  #modal-compartir,
+  #modal-acciones,
+  #modal-nota,
+  #modal-nueva-venta,
+  #modal-editar,
+  #modal-confirmar-eliminacion
+) > :is(.modal-content, .confirm-modal),
+html[data-visual-style="soft"] :is(
+  #modal-compartir,
+  #modal-acciones,
+  #modal-nota,
+  #modal-nueva-venta,
+  #modal-editar,
+  #modal-confirmar-eliminacion
+) > :is(.modal-content, .confirm-modal):hover {
+  box-shadow: var(--surface-shadow-raised) !important;
+}
+
+html[data-visual-style="soft"] body .custom-select__menu,
+html[data-visual-style="soft"] body .custom-select__menu:hover,
+html[data-visual-style="soft"] body.custom-background .custom-select__menu,
+html[data-visual-style="soft"] body.custom-background .custom-select__menu:hover {
+  border: 0 !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 8px !important;
+  gap: 4px !important;
+  background: var(--surface-container) !important;
+  color: var(--text) !important;
+  box-shadow: var(--surface-shadow) !important;
+}
+
+html[data-visual-style="soft"] body .custom-option,
+html[data-visual-style="soft"] body.custom-background .custom-option {
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 0 !important;
+  border-radius: 12px !important;
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] body .custom-option:is(:hover, .is-selected),
+html[data-visual-style="soft"] body.custom-background .custom-option:is(:hover, .is-selected) {
+  background: var(--surface-container-high) !important;
+  color: var(--text) !important;
+}
+
+html[data-visual-style="soft"] body.dark .custom-option:is(:hover, .is-selected),
+html[data-visual-style="soft"] body.custom-background-dark .custom-option:is(:hover, .is-selected) {
+  background: rgba(255, 255, 255, .1) !important;
+}
+
 html[data-visual-style="soft"] :focus-visible {
   outline: 2px solid var(--blue) !important;
   outline-offset: 2px;
->>>>>>> ca00b65abc468eca1fa92ee6a7854480cf0893cd
 }
 
 html:not([data-visual-style="soft"]) body {
@@ -1183,6 +1235,17 @@ html:not([data-visual-style="soft"]) body {
 }
 
 html:not([data-visual-style="soft"]) body.dark {
+  --accent-color: #f5e642;
+  --accent-color-dark: #f5e642;
+  --blue: #f5e642;
+  --blue-light: rgba(245, 230, 66, .18);
+  --blue-dark: #f5e642;
+  --primary: #f5e642;
+  --on-primary: #171717;
+  --primary-container: #f5e642;
+  --on-primary-container: #171717;
+  --nb-blue: #f5e642;
+  --input-focus-ring: rgba(245, 230, 66, .3);
   --nb-shadow:
     0 2px 6px rgba(0, 0, 0, .18),
     0 12px 30px rgba(0, 0, 0, .26),
@@ -1199,6 +1262,20 @@ html:not([data-visual-style="soft"]) body.dark {
     0 4px 9px rgba(0, 0, 0, .22),
     0 14px 32px rgba(0, 0, 0, .34),
     0 28px 60px rgba(0, 0, 0, .42);
+}
+
+html:not([data-visual-style="soft"]) body.dark .tab.active {
+  background: #f5e642 !important;
+  color: #171717 !important;
+}
+
+html:not([data-visual-style="soft"]) body.dark :is(
+  .modal-content h2,
+  .confirm-modal h2,
+  .modal-content .input-container label,
+  .modal-content .custom-select-label
+) {
+  color: var(--nb-ink) !important;
 }
 
 html:not([data-visual-style="soft"]) body :is(
