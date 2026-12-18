@@ -1,27 +1,56 @@
 // ─── Tabs ────────────────────────────────────────────────────────────────────
-function cambiarTab(id, btn) {
-  document
-    .querySelectorAll(".tab")
-    .forEach((t) => t.classList.remove("active"));
-  document
-    .querySelectorAll(".panel")
-    .forEach((p) => p.classList.remove("active"));
+function toggleMoreSections(button) {
+  const nav = button.closest(".tabs");
+  if (!nav) return;
+  const isOpen = nav.classList.toggle("more-open");
+  button.setAttribute("aria-expanded", String(isOpen));
+}
 
-  if (btn) {
-    btn.classList.add("active");
-  } else {
-    const targetBtn = document.getElementById("tab-" + id) || document.querySelector(`.tab[onclick*="'${id}'"]`);
-    if (targetBtn) targetBtn.classList.add("active");
+function cerrarMasSecciones() {
+  const nav = document.querySelector(".tabs");
+  const button = document.getElementById("tab-mas");
+  if (!nav || !button) return;
+  nav.classList.remove("more-open");
+  button.setAttribute("aria-expanded", "false");
+}
+
+function cambiarTab(id, btn) {
+  const nav = document.querySelector(".tabs");
+  const moreButton = document.getElementById("tab-mas");
+  const targetBtn = btn || document.getElementById("tab-" + id) || document.querySelector(`.tab[onclick*="'${id}'"]`);
+
+  document.querySelectorAll(".tabs .tab").forEach((tab) => tab.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach((panel) => panel.classList.remove("active"));
+  nav?.classList.remove("more-open", "has-more-active");
+  moreButton?.setAttribute("aria-expanded", "false");
+
+  if (targetBtn) {
+    targetBtn.classList.add("active");
+    if (targetBtn.closest(".tab-more-items")) {
+      moreButton?.classList.add("active");
+      nav?.classList.add("has-more-active");
+    }
   }
 
   const panel = document.getElementById("panel-" + id);
   if (panel) panel.classList.add("active");
 
-  // Al seleccionar una sección en específico, se actualiza en automático solo esa sección
   if (typeof actualizarSeccion === "function") {
     actualizarSeccion(id);
   }
 }
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".tabs")) cerrarMasSecciones();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const button = document.getElementById("tab-mas");
+  const wasOpen = button?.getAttribute("aria-expanded") === "true";
+  cerrarMasSecciones();
+  if (wasOpen) button?.focus();
+});
 
 // ─── Formulario ──────────────────────────────────────────────────────────────
 function limpiarForm() {
@@ -50,5 +79,6 @@ function cancelarEdicion() {
 }
 
 window.cambiarTab = cambiarTab;
+window.toggleMoreSections = toggleMoreSections;
 window.limpiarForm = limpiarForm;
 window.cancelarEdicion = cancelarEdicion;

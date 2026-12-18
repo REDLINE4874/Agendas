@@ -1,5 +1,9 @@
-﻿*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-4: 16px;
+    --space-8: 32px;
     /* ===== Paleta monocromática (inspirada en el CSS de referencia) ===== */
     --accent-color: #111111; --accent-color-dark: #f5f7fa;
     --blue: var(--accent-color); --blue-light: #f3f3f3; --blue-dark: var(--accent-color);
@@ -57,3 +61,55 @@
 
   /* ===== Tarjeta ===== */
   .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+
+.theme-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  padding: 7px 10px 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  z-index: 1;
+}
+
+.theme-actions__title {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.theme-control__label {
+  line-height: 1.2;
+}
+
+body.dark .theme-actions {
+  background: rgba(21, 26, 34, .96);
+  border-color: rgba(255, 255, 255, .14);
+}
+
+@media (max-width: 700px) {
+  .theme-actions {
+    gap: 8px;
+    padding: 6px 8px;
+  }
+
+  .theme-actions__title {
+    display: none;
+  }
+}

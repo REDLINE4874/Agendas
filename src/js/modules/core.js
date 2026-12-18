@@ -33,3 +33,22 @@ function mostrarCargaLista() {
   if (contenedor) contenedor.innerHTML = loader;
   if (contenedorHoy) contenedorHoy.innerHTML = loader;
 }
+
+
+function labelMobileTables(root) {
+  if (!(root instanceof Element)) return;
+  const tables = root.matches("table") ? [root] : root.querySelectorAll("table");
+  tables.forEach((table) => {
+    const labels = Array.from(table.querySelectorAll("thead th"), (cell) => cell.textContent.trim());
+    table.querySelectorAll("tbody tr").forEach((row) => {
+      Array.from(row.cells).forEach((cell, index) => {
+        if (labels[index]) cell.dataset.label = labels[index];
+      });
+    });
+  });
+}
+
+labelMobileTables(document.body);
+new MutationObserver((records) => {
+  records.forEach((record) => record.addedNodes.forEach(labelMobileTables));
+}).observe(document.body, { childList: true, subtree: true });

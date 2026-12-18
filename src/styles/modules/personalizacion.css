@@ -1,3 +1,75 @@
+body.custom-background .card,
+body.custom-background .mes-group,
+body.custom-background .confirm-modal,
+body.custom-background .modal-content,
+body.custom-background .theme-actions,
+body.custom-background .btn,
+body.custom-background .tabs {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.custom-background .modal {
+  background: rgba(23, 23, 23, .72);
+}
+
+body.custom-background .mes-header,
+body.custom-background tr:hover td,
+body.custom-background .tab:hover {
+  background: var(--bg-3);
+}
+
+body.custom-background input,
+body.custom-background select,
+body.custom-background textarea,
+body.custom-background .custom-select,
+body.custom-background .custom-select__menu {
+  background: var(--input-bg);
+  color: var(--input-text);
+  border-color: var(--input-border);
+}
+
+body.custom-background select {
+  background-image: none;
+}
+
+body.custom-background .custom-option {
+  color: var(--input-text);
+}
+
+body.custom-background .custom-option:hover,
+body.custom-background .custom-option.is-selected {
+  background: var(--bg-3);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.custom-background .modal-header,
+body.custom-background .modal-body {
+  background: var(--bg-3);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.custom-background .btn-primary {
+  background: var(--bg-3);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.custom-background .btn-primary:hover,
+body.custom-background .btn:hover {
+  background: var(--bg-3);
+  border-color: var(--border);
+}
+
+body.custom-background .input-container label,
+body.custom-background .custom-select-label {
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
 /* ===== Pulido visual de Agendas ===== */
 :root {
   --agenda-font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
@@ -105,7 +177,6 @@ h1, h2, h3, h4,
 
 .card {
   border-color: color-mix(in srgb, var(--border) 88%, var(--text) 12%);
-  border-radius: 16px;
   box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
 }
 
@@ -275,7 +346,6 @@ input:focus, select:focus, textarea:focus, .custom-select:focus-visible {
   background: var(--bg);
   color: var(--text);
   box-shadow: 0 18px 42px rgba(15, 23, 42, .2);
-  animation: agenda-calendar-in .16s ease;
 }
 .agenda-calendar[hidden] { display: none; }
 .agenda-calendar__header,
@@ -304,7 +374,6 @@ input:focus, select:focus, textarea:focus, .custom-select:focus-visible {
 .agenda-calendar__footer { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); }
 .agenda-calendar__text-btn { border: 0; background: transparent; color: var(--blue); font: 700 12px var(--agenda-font-body); cursor: pointer; }
 .agenda-calendar__text-btn:hover { text-decoration: underline; }
-@keyframes agenda-calendar-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
 .date-input-wrap::after {
   content: none;

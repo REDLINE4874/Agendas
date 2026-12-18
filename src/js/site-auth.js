@@ -157,7 +157,7 @@ function listenForHostSession() {
       access_token: session.access_token,
       refresh_token: session.refresh_token,
     });
-    if (error) setStatus("No se pudo sincronizar la sesiÃ³n.", true);
+    if (error) setStatus("No se pudo sincronizar la sesión.", true);
   });
 }
 
